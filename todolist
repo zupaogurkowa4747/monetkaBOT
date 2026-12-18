@@ -1,0 +1,160 @@
+
+ZROB !DAILY ZROB ZROB !DAILY ZROB ZROB !DAILY ZROB ZROB !DAILY ZROB ZROB !DAILY ZROB ZROB !DAILY ZROB ZROB !DAILY ZROB|
+NAPRAW GIELDE, MA ZMIENIAC SIE CO 30 MINUT A JAK CHCESZ ZMIENIC PRACE PRZED UPLYWEM 12H TO LICZY NET WORTH I 25% OD TEGO
+Jestem początkującym programistą Python / discord.py i uczę się pisać kod.
+Chcę aktywnie uczestniczyć w pisaniu kodu!
+
+Zasady naszej współpracy:
+1. Napisz dla mnie szkielet kodu (np. obudowę komendy, embedy, przyciski discord.ui.View), ale ZOSTAW LUKĘ (ok. 10-20 prostych linii) do samodzielnego napisania logiki przeze mnie.
+2. W miejscu luki wstaw komentarz # TODO z jasną instrukcją i wskazówkami, co dokładnie ma robić mój fragment kodu.
+3. Nie podawaj mi od razu gotowej logiki w tej luce — poczekaj, aż napiszę swoją wersję i Ci ją tu wkleję do sprawdzania.
+4. Gdy przepiszę i wyślę Ci mój kod, wskaż mi ewentualne błędy i wytłumacz, jak je poprawić.
+
+
+Giełda i zmiana pracy (Poprawka błędu)
+
+    Ceny na giełdzie: Zmieniają się automatycznie co 30 minut.
+
+    Opłata za zmianę pracy: Jeśli gracz chce zmienić pracę wcześniej niż po 12 godzinach, płaci 25% swojego całego majątku.
+
+    Co składa się na majątek: Suma kasy w portfelu + kasa w banku + aktualna wartość wszystkich posiadanych akcji.
+
+    Warunek zapłaty: Wyliczona opłata musi zostać pobrana z portfela. Jeśli gracz trzyma całą kasę w akcjach, bot napisze mu, że musi najpierw sprzedać część z nich, żeby mieć gotówkę na zapłacenie kary.
+
+Bank i kradzieże
+
+    Brak kradzieży: Olewamy klasyczną komendę na kradzież (!rob) i ciągłe wpłacanie kasy do banku ze strachu, bo to tylko wkurza graczy.
+
+    Ewentualna rola banku: Jeśli bank w ogóle kiedyś się pojawi, to jako lokata – wpłacona tam kasa sama powoli zarabia mały procent co jakiś czas.
+
+Przelewy i kredyty
+
+    Brak przelewów na start: Na razie nie dodajesz komendy na przelewanie kasy między graczami (!przelew). Dzięki temu nikt nie stworzy drugiego konta, żeby wyłudzić kasę i przesłać sobie na główne.
+
+    Zabezpieczenie pożyczek (na przyszłość): Jeśli kiedyś dodasz kredyty, ich limit będzie zależał od zarobków z pracy, a bot sam automatycznie zabierze część z kolejnych wypłat na spłatę długu (komornik).
+
+Główny plan do zrobienia
+
+Zostajesz przy najprostszym i najfajniejszym układzie: Portfel + Praca (z czasem 12h) + Giełda (co 30 min) + Opłata 25% od całego majątku.
+
+Projekt: Bot Prime – Moduł AI i Strategia Rozwoju
+1. Architektura Systemu Premium (!co_robic)
+
+System nie uczy się "w locie", tylko dostaje sprytnie spreparowany kontekst. AI otrzymuje w jednym, tanim prompcie dwa pakiety informacji:
+
+    Dane z profilu (od początku gry): Zwykła tabela użytkowników (np. level, stan konta, zawartość ekwipunku).
+
+    Aktualna Meta (np. z ostatnich 24h): Globalne trendy z serwera pobierane z tabeli logów.
+
+    Efekt: Bot daje spersonalizowaną, ironiczną poradę, bazując na tym, na co gracza stać i co się aktualnie opłaca na rynku.
+
+2. Optymalizacja i Cięcie Kosztów API
+
+Aby nie zbankrutować na tokenach, robimy agregację danych:
+
+    Nie wysyłasz surowych logów do AI.
+
+    aiosqlite wykonuje "brudną robotę" w tle, licząc sumy (kto najwięcej zarobił, co kupowano).
+
+    Python pakuje te wyliczone liczby w krótkie, jednozdaniowe podsumowanie.
+
+    Model AI dostaje tylko to krótkie zdanie, co kosztuje ułamek grosza i gwarantuje błyskawiczną odpowiedź.
+
+3. Zabezpieczenie "Mety" (Problem Zimnego Startu)
+
+Nie generujemy "mety", jeśli na serwerze są dwie osoby na krzyż, bo AI zacznie zmyślać (halucynować).
+
+    W kodzie tworzysz stałe na samej górze pliku, np. MIN_GRACZY_DO_METY = 30, MIN_AKCJI_DO_METY = 100.
+
+    Zanim skrypt wygeneruje trendy, SQL (np. COUNT(DISTINCT)) sprawdza, czy było wystarczająco dużo aktywności.
+
+    Plan A: Są ludzie = wysyłasz AI prawdziwe trendy.
+
+    Plan B: Mało ludzi = wysyłasz AI prompt zastępczy ("Rynek jest pusty, każ graczowi ryzykować w ciemno").
+
+4. Model Biznesowy
+
+Złota zasada IT: najpierw przyzwyczaj, potem każ płacić.
+
+    Otwarta Beta: Na początku funkcja analityka AI jest darmowa, oznaczona jako [BETA - Tymczasowo Darmowe].
+
+    Cel Bety: Około 50 graczy robi za darmowych testerów, szukając bugów w kodzie i tworząc nawyk korzystania z super-narzędzia.
+
+    Zamknięcie: Kiedy bot jest stabilny, odcinasz darmowy dostęp i funkcja trafia wyłącznie do płatnego pakietu Premium.
+
+5. Strategia Zdobywania Graczy (Marketing bez budżetu)
+
+Rozwój podzielony na mądre etapy, bez płacenia za reklamy:
+
+    Etap 1 (0-30 graczy - Testerzy): Twoje własne podwórko, duo-partnerzy z gier i nowa klasa z technikum we wrześniu (idealna grupa docelowa do psucia gospodarki).
+
+    Etap 2 (30-300 graczy - Średnie serwery): Piszesz bezpośrednio do adminów z propozycją: "Daję wam darmowe, autorskie narzędzie z wirtualną gospodarką, które ożywi wam martwy czat".
+
+    Etap 3 (Rozgłos): Reklamujesz tylko ficzery AI (dynamiczna pogoda, wirtualny rynek generowany przez boty), a nie "kolejnego bota do ekonomii".
+
+    Etap 4 (Wirusowość): Komenda !zapros. Gracze dostają potężną wirtualną walutę w Prime za samo dodanie bota na inne serwery, na których mają uprawnienia. Gracze sami rozprzestrzeniają Ci projekt.
+
+Masz przed sobą czystą ścieżkę backendowca: dużo logiki, bazy danych, integracja AI i plan na rozwój bez dotykania znienawidzonej grafiki.
+
+🧠 System Zagadek AI dla Bota (Discord)
+1. Założenia ogólne
+
+    Cel: Zdobywanie Punktów Rozwoju (DP) do Sklepu Rozwoju w unikalny, angażujący sposób.
+
+    Częstotliwość (Cooldown): Raz na dobę (co 24 godziny) dla każdego gracza, co chroni ekonomię przed zepsuciem i buduje codzienny nawyk.
+
+    Bezpieczeństwo i anti-spam: Ograniczenie długości odpowiedzi gracza (np. maksymalnie 10 słów), aby uniemożliwić wklejanie ścian tekstu, exploitowanie oraz używanie prostych makr.
+
+2. Przepływ działania (Flow)
+
+    Krok 1: Generowanie zagadki (!zagadka)
+
+        Gracz wpisuje komendę.
+
+        Bot sprawdza cooldown (czy minęło 24h).
+
+        Bot wysyła zapytanie do AI o wygenerowanie krótkiej, unikalnej zagadki logicznej.
+
+        Bot zapisuje w bazie danych przypisanie: ID_gracza -> Treść zagadki + Ukryta odpowiedź.
+
+        Bot publikuje zagadkę na kanale.
+
+    Krok 2: Odpowiedź gracza (!odp [tekst])
+
+        Gracz wpisuje odpowiedź.
+
+        Zabezpieczenie: Kod bota liczy słowa w wiadomości (len(odpowiedz.split())). Jeśli przekracza limit (np. 10 słów), odrzuca odpowiedź z komunikatem ephemeral=True.
+
+        Jeśli długość jest poprawna, bot pobiera z bazy ukrytą odpowiedź dla tego gracza.
+
+    Krok 3: Sędziowanie przez AI
+
+        Bot wysyła do AI prompt weryfikacyjny: "Oto zagadka: [TREŚĆ]. Odpowiedź użytkownika: [ODPOWIEDŹ]. Czy to poprawnie rozwiązuje zagadkę? Odpowiedz TYLKO jednym słowem: TAK lub NIE."
+
+        Rozstrzygnięcie:
+
+            Jeśli TAK: Gracz otrzymuje nagrodę (np. +5 DP), rekord w bazie jest czyszczony (zagadka rozwiązana), a bot gratuluje sukcesu.
+
+            Jeśli NIE: Bot informuje o błędzie i pozwala spróbować ponownie lub poczekać na kolejną turę.
+
+
+1. Dodatkowe pożeracze gotówki (Do wdrożenia)
+
+    Koszty utrzymania / Podatki: Pasywny dochód wymaga regularnych opłat (np. czynsz, koszty serwera), co sprawia, że gotówka fizycznie znika z rynku, zapobiegając hiperinflacji.
+
+    Kosmetyki / Flex: Drogie przedmioty i statusy kupowane dla samego szpanu przed innymi graczami, które nie dają bonusów do zarobków i bezpowrotnie pochłaniają miliony.
+
+2. System Skarbonki Serwerowej (!skarbonka & !topskarbonka)
+
+    Działanie: Globalna czarna dziura finansowa dla graczy z nadmiarem gotówki. Wpłacone pieniądze znikają z obiegu serwera na zawsze.
+
+    Nagrody dla Topki (Bez ról Discord – gotowe pod multi-serwer):
+        Zbalansowany, symboliczny zwrot (np. niewielki, czasowy bonus do zarobków z pracy dla lidera), który nie psuje ekonomii, ale daje satysfakcję z "inwestycji".
+        eventy ktore sam robi
+        Godzina Podwójnych Zarobków (Double Cash Hour) – premiuje aktywność i masowe klikanie !pracuj.
+
+Happy Hour w Sklepie – tańsze ulepszenia i redukcje cooldownów, pobudzające wydawanie gotówki.
+
+Zwiększony Drop Punktów Rozwoju (DP Boost) – pomoc dla osób rozwijających postacie poza zagadkami AI.
+
+Paczka Gotówki dla Wszystkich (!sponsor) – szybki zastrzyk gotówki dla całej społeczności bezpośrednio ze skarbonki.
